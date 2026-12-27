@@ -52,7 +52,7 @@ h1, h2, h3, h4, h5, h6 {
 /* ----- 섹션 공통 여백 ----- */
 section {
     padding: 60px 0;
-    scroll-margin-top: 80px;      /* 고정 헤더에 제목이 가려지지 않게 */
+    scroll-margin-top: 88px;      /* 고정 헤더에 제목이 가려지지 않게 */
 }
 
 .section-bg {
@@ -62,7 +62,7 @@ section {
 /* ----- 섹션 제목 (SERVICES, TEAM 등) ----- */
 .section-title {
     text-align: center;
-    padding-bottom: 30px;
+    padding-bottom: 60px;
 }
 
 .section-title h2 {
@@ -81,9 +81,9 @@ section {
     position: absolute;
     left: 50%;
     bottom: 1px;
-    width: 120px;
+    width: 160px;
     height: 1px;
-    background-color: #dddddd;
+    background-color: rgba(68, 68, 68, 0.4);
     transform: translateX(-50%);
 }
 
@@ -93,14 +93,14 @@ section {
     position: absolute;
     left: 50%;
     bottom: 0;
-    width: 40px;
+    width: 60px;
     height: 3px;
     background-color: var(--color-primary);
     transform: translateX(-50%);
 }
 
 .section-title p {
-    font-size: 15px;
+    font-size: 16px;
 }
 
 /* ----- 공통 버튼 ----- */
