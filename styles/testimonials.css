@@ -1,1 +1,120 @@
 /* testimonials */
+
+/* ----- 슬라이더 원리 -----
+   slider(창): 카드 1장 크기만 보이고 나머지는 숨김
+   track(줄): 카드 5장이 가로로 붙어 있음
+   애니메이션으로 track을 5초마다 한 장씩(-100%) 왼쪽으로 밀어서 넘어가는 것처럼 보이게 함
+   5장 x 5초 = 한 바퀴 25초 */
+
+.testimonials .testimonials-slider {
+    overflow: hidden;
+}
+
+.testimonials .testimonials-track {
+    display: flex;
+    animation: testimonials-slide 25s infinite;
+}
+
+.testimonials .testimonial-item {
+    flex: 0 0 100%;                 /* 카드 1장 = 창 너비 전체 */
+    text-align: center;
+}
+
+/* 카드 1장당 약 4.4초 멈춤 + 0.6초 이동 */
+@keyframes testimonials-slide {
+    0%, 17.6%  { transform: translateX(0); }
+    20%, 37.6% { transform: translateX(-100%); }
+    40%, 57.6% { transform: translateX(-200%); }
+    60%, 77.6% { transform: translateX(-300%); }
+    80%, 97.6% { transform: translateX(-400%); }
+    100%       { transform: translateX(0); }
+}
+
+/* ----- 카드 내용 ----- */
+.testimonials .testimonial-img {
+    width: 120px;
+    margin: 0 auto;
+    border: 4px solid var(--color-bg);
+    border-radius: 50%;
+}
+
+.testimonials .testimonial-item h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 10px 0 5px;
+}
+
+.testimonials .testimonial-item h4 {
+    font-size: 14px;
+    color: rgba(68, 68, 68, 0.6);
+    margin-bottom: 15px;
+}
+
+.testimonials .stars {
+    margin-bottom: 15px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #ffc107;                 /* 노란 별 (★ 글자) */
+}
+
+.testimonials .testimonial-item p {
+    width: 80%;
+    margin: 0 auto 15px;
+    font-style: italic;
+}
+
+/* 따옴표 아이콘 */
+.testimonials .quote-icon-left,
+.testimonials .quote-icon-right {
+    position: relative;
+    display: inline-block;
+    font-family: Georgia, serif;    /* 따옴표가 굵고 둥글게 보이는 글꼴 */
+    font-size: 40px;
+    font-style: normal;
+    line-height: 0;
+    vertical-align: -12px;
+    color: rgba(71, 178, 228, 0.5);
+}
+
+.testimonials .quote-icon-left {
+    left: -5px;
+}
+
+.testimonials .quote-icon-right {
+    right: -5px;
+}
+
+/* ----- 아래 점 5개 -----
+   점마다 같은 25초 애니메이션을 5초씩 늦게 시작해서
+   지금 보이는 카드의 점만 파랗게 칠함 */
+.testimonials .testimonials-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.testimonials .testimonials-dots span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(68, 68, 68, 0.15);
+    animation: testimonials-dot 25s infinite;
+}
+
+.testimonials .testimonials-dots span:nth-child(2) { animation-delay: 5s; }
+.testimonials .testimonials-dots span:nth-child(3) { animation-delay: 10s; }
+.testimonials .testimonials-dots span:nth-child(4) { animation-delay: 15s; }
+.testimonials .testimonials-dots span:nth-child(5) { animation-delay: 20s; }
+
+@keyframes testimonials-dot {
+    0%, 19.9%  { background-color: var(--color-primary); }
+    20%, 100%  { background-color: rgba(68, 68, 68, 0.15); }
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 991px) {
+    .testimonials .testimonial-item p {
+        width: 100%;
+    }
+}
