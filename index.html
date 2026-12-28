@@ -44,7 +44,47 @@
 
     <!-- HEADER 시작 (part1) -->
     <header id="header" class="header">
+        <div class="container">
+            <a href="#home" class="logo">Arsha</a>
 
+            <!-- 모바일: 메뉴 버튼이 #navmenu로 이동하면 :target으로 메뉴가 열림 (JS 없이 동작) -->
+            <nav id="navmenu" class="navmenu" aria-label="주 메뉴">
+                <a href="#header" class="nav-close" aria-label="메뉴 닫기"></a>
+                <ul class="nav-list">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li class="dropdown">
+                        <!-- 모바일: 글자(label)를 누를 때마다 체크가 켜지고 꺼지며 하위 메뉴가 열리고 닫힘 -->
+                        <input type="checkbox" id="dropdown-toggle" class="dropdown-toggle">
+                        <label for="dropdown-toggle">Dropdown</label>
+                        <ul>
+                            <li><a href="#">Dropdown 1</a></li>
+                            <li class="dropdown">
+                                <input type="checkbox" id="deep-dropdown-toggle" class="dropdown-toggle">
+                                <label for="deep-dropdown-toggle">Deep Dropdown</label>
+                                <ul>
+                                    <li><a href="#">Deep Dropdown 1</a></li>
+                                    <li><a href="#">Deep Dropdown 2</a></li>
+                                    <li><a href="#">Deep Dropdown 3</a></li>
+                                    <li><a href="#">Deep Dropdown 4</a></li>
+                                    <li><a href="#">Deep Dropdown 5</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#">Dropdown 2</a></li>
+                            <li><a href="#">Dropdown 3</a></li>
+                            <li><a href="#">Dropdown 4</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a href="#about" class="btn btn-getstarted">Get Started</a>
+            <a href="#navmenu" class="nav-open" aria-label="메뉴 열기"><span></span></a>
+        </div>
     </header>
     <!-- HEADER 끝 -->
 
@@ -52,31 +92,170 @@
 
         <!-- HOME 시작 (part1) -->
         <section id="home" class="home">
-
+            <div class="container">
+                <div class="home-content">
+                    <h1>Better Solutions For Your Business</h1>
+                    <p>We are team of talented designers making websites with Bootstrap</p>
+                    <div class="home-buttons">
+                        <a href="#about" class="btn btn-primary">Get Started</a>
+                        <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="btn-video" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                                <path d="M6.271 5.055a.5.5 0 0 1 .52.038l3.5 2.5a.5.5 0 0 1 0 .814l-3.5 2.5A.5.5 0 0 1 6 10.5v-5a.5.5 0 0 1 .271-.445"/>
+                            </svg>
+                            <span>Watch Video</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="home-img">
+                    <img src="image/part1/hero/hero-img.png" alt="노트북과 서버 주위에서 일하는 사람들 일러스트" width="780" height="646">
+                </div>
+            </div>
         </section>
         <!-- HOME 끝 -->
 
         <!-- CLIENTS 시작 (part1) -->
-        <section id="clients" class="clients">
-
+        <section id="clients" class="clients section-bg">
+            <div class="container">
+                <!-- 창(slider) 안에서 로고 줄(track)이 옆으로 흐름 -->
+                <div class="clients-slider">
+                    <div class="clients-track">
+                        <img src="image/part1/clients/client-alitalia.webp" alt="Alitalia" width="400" height="150">
+                        <img src="image/part1/clients/client-hsbc.webp" alt="HSBC" width="400" height="150">
+                        <img src="image/part1/clients/client-lexmark.webp" alt="Lexmark" width="400" height="150">
+                        <img src="image/part1/clients/client-signify-health.webp" alt="Signify Health" width="400" height="150">
+                        <img src="image/part1/clients/client-tomtom.webp" alt="TomTom" width="400" height="150">
+                        <img src="image/part1/clients/client-viatris.webp" alt="Viatris" width="400" height="150">
+                        <img src="image/part1/clients/client-walmart.webp" alt="Walmart" width="400" height="150">
+                        <img src="image/part1/clients/client-zoetis.webp" alt="Zoetis" width="400" height="150">
+                        <!-- 끊김 없이 반복되도록 같은 로고를 한 번 더 배치 -->
+                        <img src="image/part1/clients/client-alitalia.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-hsbc.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-lexmark.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-signify-health.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-tomtom.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-viatris.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-walmart.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-zoetis.webp" alt="" width="400" height="150">
+                    </div>
+                </div>
+            </div>
         </section>
         <!-- CLIENTS 끝 -->
 
         <!-- ABOUT 시작 (part1) -->
         <section id="about" class="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Us</h2>
+                </div>
 
+                <div class="about-content">
+                    <div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <ul>
+                            <li>
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+                                    <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+                                </svg>
+                                <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+                                    <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+                                </svg>
+                                <span>Duis aute irure dolor in reprehenderit in voluptate velit.</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+                                    <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+                                </svg>
+                                <span>Ullamco laboris nisi ut aliquip ex ea commodo</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p>Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                        <a href="#" class="btn btn-outline">Read More <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
         </section>
         <!-- ABOUT 끝 -->
 
         <!-- WHY US 시작 (part1) -->
-        <section id="why-us" class="why-us">
+        <section id="why-us" class="why-us section-bg">
+            <div class="why-us-inner">
+                <div class="why-us-content">
+                    <h2>Eum ipsam laborum deleniti <strong>velit pariatur architecto aut nihil</strong></h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit</p>
 
+                    <!-- details: 누르면 열리고 닫히는 HTML 태그 (JS 없이 동작) -->
+                    <div class="why-list">
+                        <details class="why-item" open>
+                            <summary>
+                                <h3><span class="why-num">01</span> Non consectetur a erat nam at lectus urna duis?</h3>
+                                <span class="why-toggle"></span>
+                            </summary>
+                            <p>Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.</p>
+                        </details>
+
+                        <details class="why-item">
+                            <summary>
+                                <h3><span class="why-num">02</span> Feugiat scelerisque varius morbi enim nunc faucibus a pellentesque?</h3>
+                                <span class="why-toggle"></span>
+                            </summary>
+                            <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>
+                        </details>
+
+                        <details class="why-item">
+                            <summary>
+                                <h3><span class="why-num">03</span> Dolor sit amet consectetur adipiscing elit pellentesque?</h3>
+                                <span class="why-toggle"></span>
+                            </summary>
+                            <p>Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis</p>
+                        </details>
+                    </div>
+                </div>
+                <div class="why-us-img">
+                    <img src="image/part1/why-us/why-us.png" alt="모니터와 건물, 사람들이 연결된 일러스트" width="1200" height="900">
+                </div>
+            </div>
         </section>
         <!-- WHY US 끝 -->
 
         <!-- SKILLS 시작 (part1) -->
         <section id="skills" class="skills">
-
+            <div class="container">
+                <div class="skills-img">
+                    <img src="image/part1/skills/skills.webp" alt="" width="800" height="533">
+                </div>
+                <div class="skills-content">
+                    <h2>Voluptatem dignissimos provident quasi corporis voluptates</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    <ul class="skills-list">
+                        <li>
+                            <div class="skill-name"><span>HTML</span><span>100%</span></div>
+                            <div class="skill-bar"><span style="width: 100%"></span></div>
+                        </li>
+                        <li>
+                            <div class="skill-name"><span>CSS</span><span>90%</span></div>
+                            <div class="skill-bar"><span style="width: 90%"></span></div>
+                        </li>
+                        <li>
+                            <div class="skill-name"><span>JavaScript</span><span>75%</span></div>
+                            <div class="skill-bar"><span style="width: 75%"></span></div>
+                        </li>
+                        <li>
+                            <div class="skill-name"><span>Photoshop</span><span>55%</span></div>
+                            <div class="skill-bar"><span style="width: 55%"></span></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </section>
         <!-- SKILLS 끝 -->
 
