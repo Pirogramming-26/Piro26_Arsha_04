@@ -1,1 +1,174 @@
-/* newsletter */
+/* Newsletter 영역에서만 공통 좌우 여백을 제거해 배경을 컨테이너 끝까지 채움 */
+.newsletter > .container {
+    padding-inline: 0;
+}
+
+.newsletter-box {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    gap: 24px;
+    padding: 80px 80px 0;
+    background-color: rgba(68, 68, 68, 0.04);
+    border-radius: 15px;
+}
+
+/* 데스크톱에서는 왼쪽 6칸과 오른쪽 4칸을 사용 */
+.newsletter-content {
+    grid-column: span 6;
+    min-width: 0;
+    padding-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.newsletter-content h2 {
+    margin-bottom: 16px;
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.newsletter-content p {
+    margin-bottom: 32px;
+    font-size: 17.6px;
+}
+
+/* 이메일 구독 폼 */
+.newsletter-form {
+    display: flex;
+    height: 50px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 12px 6px 20px;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-primary);
+    border-radius: 25px 0 0 25px;
+    transition: box-shadow 0.3s;
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(71, 178, 228, 0.2);
+}
+
+.newsletter-form input::placeholder {
+    color: #666;
+}
+
+.newsletter-form button {
+    flex-shrink: 0;
+    margin-left: -1px;
+    padding: 0 30px;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--color-primary);
+    border-radius: 0 25px 25px 0;
+    transition: background-color 0.3s;
+}
+
+.newsletter-form button:hover {
+    background-color: #209dd8;
+}
+
+/* 오른쪽 이미지 */
+.newsletter-img {
+    grid-column: 9 / -1;
+    align-self: end;
+}
+
+.newsletter-img img {
+    width: 100%;
+}
+
+/* 스크롤 등장 효과 */
+@keyframes newsletter-rise {
+    from {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 모션 감소를 설정했거나 아래 기능이 없으면 콘텐츠를 그대로 표시 */
+@media (prefers-reduced-motion: no-preference) {
+    /* 스크롤 진행도만 지원하는 브라우저에서도 등장 효과 제공 */
+    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) {
+        .newsletter-box {
+            animation-name: newsletter-rise;
+            animation-duration: auto;
+            animation-timing-function: ease-out;
+            animation-fill-mode: both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 65%;
+        }
+    }
+
+    /* 진입 시 한 번 재생하고 스크롤을 멈춰도 끝까지 진행 */
+    @supports (animation-trigger: --rise play-once) and (timeline-trigger: --rise view() entry 15% exit 100%) and (trigger-scope: --rise) {
+        .newsletter-box {
+            animation-name: newsletter-rise;
+            animation-duration: 1s;
+            animation-delay: 0.1s;
+            animation-timing-function: cubic-bezier(0.25, 0.65, 0.3, 1);
+            animation-fill-mode: both;
+            animation-timeline: auto;
+            animation-range: normal;
+            trigger-scope: --part4-newsletter-rise;
+            timeline-trigger: --part4-newsletter-rise view() entry 15% exit 100%;
+            animation-trigger: --part4-newsletter-rise play-once;
+        }
+    }
+}
+
+/* 키보드로 포커스가 이동하면 즉시 표시 */
+.newsletter-box:focus-within {
+    animation: none;
+}
+
+/* 반응형 */
+@media (max-width: 1199px) {
+    .newsletter-box {
+        padding: 60px 60px 0;
+    }
+}
+
+@media (max-width: 991px) {
+    /* 콘텐츠와 이미지를 한 줄씩 배치하고 이미지 너비 제한을 해제 */
+    .newsletter-box {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+    }
+
+    .newsletter-content,
+    .newsletter-img {
+        grid-column: 1 / -1;
+    }
+
+    /* 행 간격 24px과 합쳐서 폼과 이미지 사이에 56px 확보 */
+    .newsletter-content {
+        padding-bottom: 32px;
+    }
+}
+
+@media (max-width: 767px) {
+    .newsletter-box {
+        padding: 40px 30px 0;
+    }
+}
+
+@media (max-width: 575px) {
+    .newsletter-box {
+        padding: 25px 15px 0;
+        border-radius: 0;
+    }
+
+    .newsletter-form button {
+        padding: 0 15px;
+    }
+}
