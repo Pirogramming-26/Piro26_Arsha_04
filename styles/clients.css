@@ -1,1 +1,68 @@
 /* clients */
+
+.clients {
+    --show: 6;                      /* 한 번에 보이는 로고 수 */
+    padding: 12px 0;
+}
+
+.clients .clients-slider {
+    overflow: hidden;
+}
+
+/* 로고 8개 + 복사본 8개. 8개 너비만큼 이동하면 처음과 같은 모습 */
+.clients .clients-track {
+    display: flex;
+    animation: clients-slide 32s linear infinite;
+}
+
+.clients .clients-slider:hover .clients-track {
+    animation-play-state: paused;
+}
+
+.clients img {
+    flex: 0 0 calc(100% / var(--show));
+    width: calc(100% / var(--show));
+    height: auto;
+    padding: 0 25px;
+    opacity: 0.5;
+    filter: grayscale(100%);
+    transition: 0.3s;
+}
+
+.clients img:hover {
+    opacity: 1;
+    filter: none;
+}
+
+@keyframes clients-slide {
+    to { transform: translateX(calc(-100% * 8 / var(--show))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clients .clients-track {
+        animation: none;
+    }
+
+    .clients .clients-slider {
+        overflow-x: auto;
+    }
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 991px) {
+    .clients {
+        --show: 4;
+    }
+}
+
+@media (max-width: 767px) {
+    .clients {
+        --show: 3;
+    }
+}
+
+@media (max-width: 575px) {
+    .clients {
+        --show: 2;
+    }
+}
