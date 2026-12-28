@@ -16,12 +16,12 @@ HTML과 CSS만을 활용하여 ARSHA 페이지를 클론코딩하는
 
 ## 👥 팀원 및 역할 분담
 
-| 담당자 | 담당 범위                                 |
-| ------ | ----------------------------------------- |
-| 변재엽 | Home부터 About까지                        |
-| 황사라 | Services부터 Portfolio까지                |
-| 신승하 | Team부터 FAQ까지, reset.css 및 index.html |
-| 천우영 | 구독 배너부터 Footer까지                  |
+| 담당자 | 담당 범위                                                     |
+| ------ | ------------------------------------------------------------- |
+| 변재엽 | Header부터 Skills까지                                         |
+| 황사라 | Services부터 Portfolio까지                                    |
+| 신승하 | Team부터 FAQ까지, reset.css, common.css 및 index.html 기본 틀 |
+| 천우영 | 구독 배너부터 Footer까지                                      |
 
 ## 🤝 협업 방식
 
