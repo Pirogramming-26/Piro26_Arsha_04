@@ -98,11 +98,11 @@
 .header .btn-getstarted {
     margin-left: 30px;
     padding: 8px 25px;
-    border-color: var(--color-primary);
+    background-color: var(--color-primary);
 }
 
 .header .btn-getstarted:hover {
-    background-color: var(--color-primary);
+    background-color: #209dd8;      /* 공통 버튼(.btn-primary)과 같은 호버 색 */
 }
 
 .header .nav-open,
