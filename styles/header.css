@@ -52,7 +52,7 @@
 }
 
 .header .navmenu li a,
-.header .navmenu li button {
+.header .navmenu li label {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -61,17 +61,31 @@
     font-family: var(--font-nav);
     font-size: 15px;
     white-space: nowrap;
+    cursor: pointer;
     transition: 0.3s;
 }
 
 .header .navmenu li a:hover,
-.header .navmenu li:hover > button,
-.header .navmenu li:focus-within > button {
+.header .navmenu li a.active,           /* Home은 항상 포인트 색상 */
+.header .navmenu li:hover > label,
+.header .navmenu li:focus-within > label {
     color: var(--color-primary);
 }
 
+/* 체크박스는 눈에만 안 보이게 숨김 (키보드로는 선택 가능) */
+.header .dropdown-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.header .dropdown-toggle:focus-visible + label {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
 /* 드롭다운 화살표: 네모의 두 테두리만 남기고 돌린 모양 */
-.header .dropdown > button::after {
+.header .dropdown > label::after {
     content: "";
     width: 7px;
     height: 7px;
@@ -114,7 +128,7 @@
     }
 
     .header .dropdown ul a,
-    .header .dropdown ul button {
+    .header .dropdown ul label {
         padding: 10px 20px;
         font-size: 14px;
     }
@@ -230,13 +244,13 @@
     }
 
     .header .navmenu li a,
-    .header .navmenu li button {
+    .header .navmenu li label {
         padding: 10px 20px;
         font-size: 17px;
         font-weight: 500;
     }
 
-    /* 드롭다운은 누르면 아래로 펼침 */
+    /* 드롭다운은 누르면 아래로 펼치고, 다시 누르면 닫힘 */
     .header .dropdown ul {
         display: none;
         margin: 10px 20px;
@@ -244,8 +258,7 @@
         border: 1px solid rgba(68, 68, 68, 0.1);
     }
 
-    .header .dropdown:hover > ul,
-    .header .dropdown:focus-within > ul {
+    .header .dropdown-toggle:checked ~ ul {
         display: block;
     }
 }

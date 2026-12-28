@@ -99,6 +99,24 @@
     transform: rotate(135deg);      /* > 를 아래 방향(v)으로 */
 }
 
+/* ----- 스크롤 등장 효과 ----- */
+/* 지원하는 브라우저에서만: 화면에 들어올 때 아래에서 올라오며 선명해짐 */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .why-us .why-us-content,
+        .why-us .why-us-img {
+            animation: why-us-rise ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 200px;
+        }
+    }
+}
+
+@keyframes why-us-rise {
+    from { opacity: 0; transform: translateY(80px); }
+    to { opacity: 1; transform: none; }
+}
+
 /* ----- 반응형 ----- */
 @media (max-width: 1199px) {
     .why-us .why-us-content {

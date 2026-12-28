@@ -51,17 +51,20 @@
             <nav id="navmenu" class="navmenu" aria-label="주 메뉴">
                 <a href="#header" class="nav-close" aria-label="메뉴 닫기"></a>
                 <ul class="nav-list">
-                    <li><a href="#home">Home</a></li>
+                    <li><a href="#home" class="active">Home</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#portfolio">Portfolio</a></li>
                     <li><a href="#team">Team</a></li>
                     <li class="dropdown">
-                        <button type="button">Dropdown</button>
+                        <!-- 모바일: 글자(label)를 누를 때마다 체크가 켜지고 꺼지며 하위 메뉴가 열리고 닫힘 -->
+                        <input type="checkbox" id="dropdown-toggle" class="dropdown-toggle">
+                        <label for="dropdown-toggle">Dropdown</label>
                         <ul>
                             <li><a href="#">Dropdown 1</a></li>
                             <li class="dropdown">
-                                <button type="button">Deep Dropdown</button>
+                                <input type="checkbox" id="deep-dropdown-toggle" class="dropdown-toggle">
+                                <label for="deep-dropdown-toggle">Deep Dropdown</label>
                                 <ul>
                                     <li><a href="#">Deep Dropdown 1</a></li>
                                     <li><a href="#">Deep Dropdown 2</a></li>
