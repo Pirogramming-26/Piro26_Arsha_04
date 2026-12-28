@@ -1,1 +1,160 @@
 /* team */
+
+/* 카드 4개를 2열로 배치 */
+.team .team-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* 카드: 왼쪽 사진 + 오른쪽 정보 */
+.team .team-member {
+    display: flex;
+    align-items: flex-start;
+    height: 100%;
+    padding: 30px;
+    background-color: var(--color-bg);
+    border-radius: 5px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.5s;
+}
+
+.team .team-member:hover {
+    transform: translateY(-10px);   /* 마우스를 올리면 살짝 위로 */
+}
+
+/* 원형 사진 */
+.team .pic {
+    flex-shrink: 0;                 /* 글이 길어도 사진이 줄어들지 않게 */
+    width: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.team .member-info {
+    padding-left: 30px;
+}
+
+.team .member-info h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* 직책 + 아래 짧은 선 */
+.team .member-info span {
+    position: relative;
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    padding-bottom: 10px;
+}
+
+.team .member-info span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 1px;
+    background-color: rgba(68, 68, 68, 0.15);
+}
+
+.team .member-info p {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* SNS 동그라미 버튼 */
+.team .social {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.team .social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: rgba(68, 68, 68, 0.8);
+    background-color: rgba(68, 68, 68, 0.06);
+    transition: 0.3s;
+}
+
+/* SNS 아이콘: SVG 그림 모양대로 글자색(currentColor)을 칠함
+   (mask = 그림의 모양만 남기고 나머지를 가리는 CSS 기능) */
+.team .social .icon {
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.team .icon-twitter-x { --icon: url("../image/part3/icons/icon-twitter-x.svg"); }
+.team .icon-facebook  { --icon: url("../image/part3/icons/icon-facebook.svg"); }
+.team .icon-instagram { --icon: url("../image/part3/icons/icon-instagram.svg"); }
+.team .icon-linkedin  { --icon: url("../image/part3/icons/icon-linkedin.svg"); }
+
+.team .social a:hover {
+    color: #ffffff;
+    background-color: var(--color-primary);
+}
+
+/* ----- 스크롤 등장 효과 -----
+   animation-timeline: view() = 시간 대신 '요소가 화면에 들어오는 정도'에 맞춰 애니메이션 진행
+   (JS 없이 CSS만으로 스크롤 등장 효과. 지원하지 않는 브라우저에서는 효과 없이 그냥 보임)
+   transform 대신 translate/scale 속성을 써서 hover 효과(transform)와 겹치지 않게 함 */
+@supports (animation-timeline: view()) {
+    .team .section-title,
+    .team .team-member {
+        animation: team-fade-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@keyframes team-fade-up {
+    from { opacity: 0; translate: 0 100px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+/* 움직임 줄이기를 켠 사용자에게는 효과 없음 */
+@media (prefers-reduced-motion: reduce) {
+    .team .section-title,
+    .team .team-member {
+        animation: none;
+    }
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 991px) {
+    .team .team-list {
+        grid-template-columns: 1fr;   /* 1열로 */
+    }
+}
+
+@media (max-width: 575px) {
+    /* 사진 위, 정보 아래 + 가운데 정렬 */
+    .team .team-member {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .team .member-info {
+        padding: 30px 0 0;
+        text-align: center;
+    }
+
+    .team .member-info span::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .team .social {
+        justify-content: center;
+    }
+}
