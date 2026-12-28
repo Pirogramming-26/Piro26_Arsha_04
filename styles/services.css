@@ -1,1 +1,65 @@
 /* services */
+/* ----- SERVICES ----- */
+.services {
+    background-color: var(--color-bg-light);
+}
+
+.services-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.services-item {
+    background-color: var(--color-bg);
+    box-shadow: 0 5px 90px rgba(0, 0, 0, 0.1);
+    padding: 50px 30px;
+    transition: all ease-in-out 0.4s;
+}
+
+.services-icon {
+    margin-bottom: 10px;
+}
+
+.services-icon svg {
+    width: 36px;
+    height: 36px;
+    color: var(--color-primary);
+}
+
+.services-item h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.services-item h4 a {
+    color: var(--color-heading);
+    transition: 0.3s;
+}
+
+.services-item p {
+    font-size: 14px;
+    line-height: 24px;
+}
+
+.services-item:hover {
+    transform: translateY(-10px);
+}
+
+.services-item:hover h4 a {
+    color: var(--color-primary);
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 1199px) {
+    .services-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .services-list {
+        grid-template-columns: 1fr;
+    }
+}
