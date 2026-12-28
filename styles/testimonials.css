@@ -4,7 +4,9 @@
    slider(창): 카드 1장 크기만 보이고 나머지는 숨김
    track(줄): 카드 5장이 가로로 붙어 있음
    애니메이션으로 track을 5초마다 한 장씩(-100%) 왼쪽으로 밀어서 넘어가는 것처럼 보이게 함
-   5장 x 5초 = 한 바퀴 25초 */
+   5장 x 5초 = 한 바퀴 25초
+   맨 끝에 첫 카드 복제본(6번째)을 두고 거기까지 이동한 뒤 처음(0)으로 돌아감.
+   두 카드가 똑같아서 순간 이동이 보이지 않아 같은 방향으로 계속 넘어가는 것처럼 보임 */
 
 .testimonials .testimonials-slider {
     overflow: hidden;
@@ -27,7 +29,7 @@
     40%, 57.6% { transform: translateX(-200%); }
     60%, 77.6% { transform: translateX(-300%); }
     80%, 97.6% { transform: translateX(-400%); }
-    100%       { transform: translateX(-500%); }
+    100%       { transform: translateX(-500%); }   /* 복제한 첫 카드로 같은 방향 이동 */
 }
 
 /* ----- 카드 내용 ----- */
@@ -110,6 +112,32 @@
 @keyframes testimonials-dot {
     0%, 19.9%  { background-color: var(--color-primary); }
     20%, 100%  { background-color: rgba(68, 68, 68, 0.15); }
+}
+
+/* ----- 스크롤 등장 효과 -----
+   animation-timeline: view() = 시간 대신 '요소가 화면에 들어오는 정도'에 맞춰 애니메이션 진행
+   (JS 없이 CSS만으로 스크롤 등장 효과. 지원하지 않는 브라우저에서는 효과 없이 그냥 보임)
+   transform 대신 translate/scale 속성을 써서 hover 효과(transform)와 겹치지 않게 함 */
+@supports (animation-timeline: view()) {
+    .testimonials .section-title,
+    .testimonials .testimonials-slider {
+        animation: testimonials-fade-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@keyframes testimonials-fade-up {
+    from { opacity: 0; translate: 0 100px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+/* 움직임 줄이기를 켠 사용자에게는 효과 없음 */
+@media (prefers-reduced-motion: reduce) {
+    .testimonials .section-title,
+    .testimonials .testimonials-slider {
+        animation: none;
+    }
 }
 
 /* ----- 반응형 ----- */
