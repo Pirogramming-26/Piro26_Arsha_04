@@ -52,6 +52,84 @@
 }
 
 /* ----- 반응형 ----- */
+
+/* ----- 스크롤 등장 효과 (원본처럼 보이는 순간 0.6초 동안 스르르) ----- */
+
+/* 스위치 역할을 하는 변수 (0 = 꺼짐, 1 = 켜짐) */
+@property --services-title-show {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --services-list-show {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@keyframes services-title-detect {
+    to { --services-title-show: 1; }
+}
+
+@keyframes services-list-detect {
+    to { --services-list-show: 1; }
+}
+
+/* 실제 움직임: 아래에서 위로 + 투명 → 선명 */
+@keyframes services-fade-up {
+    from {
+        opacity: 0;
+        translate: 0 100px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    /* 1) 화면 아래로 120px 들어오면 스위치 켜기 */
+    .services .section-title {
+        animation: services-title-detect step-end both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 120px;
+    }
+
+    .services-list {
+        animation: services-list-detect step-end both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 120px;
+    }
+
+    /* 2) 스위치 켜지기 전에는 숨기기 */
+    .services .section-title h2,
+    .services .section-title p,
+    .services-item {
+        opacity: 0;
+    }
+
+    /* 3) 스위치가 켜지면 0.6초 동안 스르르 */
+    @container style(--services-title-show: 1) {
+        .services .section-title h2,
+        .services .section-title p {
+            animation: services-fade-up 1s ease-in-out both;
+        }
+    }
+
+    @container style(--services-list-show: 1) {
+        .services-item {
+            animation: services-fade-up 1s ease-in-out both;
+        }
+
+        /* 왼쪽부터 0.1초씩 늦게 */
+        .services-item:nth-child(1) { animation-delay: 0.1s; }
+        .services-item:nth-child(2) { animation-delay: 0.2s; }
+        .services-item:nth-child(3) { animation-delay: 0.3s; }
+        .services-item:nth-child(4) { animation-delay: 0.4s; }
+    }
+}
+
 @media (max-width: 1199px) {
     .services-list {
         grid-template-columns: repeat(2, 1fr);
