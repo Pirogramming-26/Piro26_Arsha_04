@@ -32,15 +32,33 @@
     letter-spacing: 1px;
 }
 
-/* ----- 스크롤 등장 효과 ----- */
-/* 지원하는 브라우저에서만: 화면에 들어올 때 아래에서 올라오며 선명해짐 */
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
+/* ----- 스크롤 등장 효과: 아래에서 올라오며 선명해짐 ----- */
+@media (prefers-reduced-motion: no-preference) {
+    /* 아래 기능이 없는 브라우저: 스크롤한 만큼 등장 */
+    @supports (animation-timeline: view()) {
         .about .section-title,
         .about .about-content > div {
             animation: about-rise ease-out both;
             animation-timeline: view();
             animation-range: entry 0% entry 200px;
+        }
+    }
+
+    /* 15% 들어오면 한 번만 재생. 스크롤을 멈춰도 끝까지 진행 */
+    @supports (animation-trigger: --rise play-once) and (timeline-trigger: --rise view() entry 15% exit 100%) and (trigger-scope: --rise) {
+        .about .section-title,
+        .about .about-content > div {
+            animation: about-rise 1s cubic-bezier(0.25, 0.65, 0.3, 1) 0.1s both;
+            trigger-scope: --about-rise;
+            timeline-trigger: --about-rise view() entry 15% exit 100%;
+            animation-trigger: --about-rise play-once;
+        }
+
+        /* 2열일 때 오른쪽은 0.1초 늦게 */
+        @media (min-width: 992px) {
+            .about .about-content > div:last-child {
+                animation-delay: 0.2s;
+            }
         }
     }
 }
