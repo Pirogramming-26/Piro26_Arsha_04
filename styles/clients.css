@@ -1,0 +1,71 @@
+/* clients */
+
+.clients {
+    --show: 6;                      /* 한 번에 보이는 로고 수 */
+    --step: calc(-100% / var(--show));   /* 로고 한 칸만큼 왼쪽으로 */
+    padding: 12px 0;
+}
+
+.clients .clients-slider {
+    overflow: hidden;
+}
+
+/* 로고 8개 + 복사본 8개. 8개 너비만큼 이동하면 처음과 같은 모습 */
+.clients .clients-track {
+    display: flex;
+    animation: clients-slide 40s ease infinite;
+}
+
+.clients img {
+    flex: 0 0 calc(100% / var(--show));
+    width: calc(100% / var(--show));
+    height: auto;
+    padding: 0 25px;
+    transition: 0.3s;
+}
+
+.clients img:hover {
+    transform: scale(1.1);
+}
+
+/* 한 칸에 5초: 약 4.4초 멈춰 있다가 0.6초 동안 다음 칸으로 이동 */
+@keyframes clients-slide {
+    0%, 11% { transform: translateX(calc(var(--step) * 0)); }
+    12.5%, 23.5% { transform: translateX(calc(var(--step) * 1)); }
+    25%, 36% { transform: translateX(calc(var(--step) * 2)); }
+    37.5%, 48.5% { transform: translateX(calc(var(--step) * 3)); }
+    50%, 61% { transform: translateX(calc(var(--step) * 4)); }
+    62.5%, 73.5% { transform: translateX(calc(var(--step) * 5)); }
+    75%, 86% { transform: translateX(calc(var(--step) * 6)); }
+    87.5%, 98.5% { transform: translateX(calc(var(--step) * 7)); }
+    100% { transform: translateX(calc(var(--step) * 8)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clients .clients-track {
+        animation: none;
+    }
+
+    .clients .clients-slider {
+        overflow-x: auto;
+    }
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 991px) {
+    .clients {
+        --show: 4;
+    }
+}
+
+@media (max-width: 767px) {
+    .clients {
+        --show: 3;
+    }
+}
+
+@media (max-width: 575px) {
+    .clients {
+        --show: 2;
+    }
+}

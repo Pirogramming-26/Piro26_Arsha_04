@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsha</title>
+
+    <!-- 글꼴 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- 공통 -->
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/common.css">
+
+    <!-- part1 -->
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="styles/clients.css">
+    <link rel="stylesheet" href="styles/about.css">
+    <link rel="stylesheet" href="styles/why-us.css">
+    <link rel="stylesheet" href="styles/skills.css">
+
+    <!-- part2 -->
+    <link rel="stylesheet" href="styles/services.css">
+    <link rel="stylesheet" href="styles/work-process.css">
+    <link rel="stylesheet" href="styles/call-to-action.css">
+    <link rel="stylesheet" href="styles/portfolio.css">
+
+    <!-- part3 -->
+    <link rel="stylesheet" href="styles/team.css">
+    <link rel="stylesheet" href="styles/pricing.css">
+    <link rel="stylesheet" href="styles/testimonials.css">
+    <link rel="stylesheet" href="styles/faq.css">
+
+    <!-- part4 -->
+    <link rel="stylesheet" href="styles/newsletter.css">
+    <link rel="stylesheet" href="styles/recent-posts.css">
+    <link rel="stylesheet" href="styles/contact.css">
+    <link rel="stylesheet" href="styles/footer.css">
+</head>
+<body>
+
+    <!-- HEADER 시작 (part1) -->
+    <header id="header" class="header">
+        <div class="container">
+            <a href="#home" class="logo">Arsha</a>
+
+            <!-- 모바일: 메뉴 버튼이 #navmenu로 이동하면 :target으로 메뉴가 열림 (JS 없이 동작) -->
+            <nav id="navmenu" class="navmenu" aria-label="주 메뉴">
+                <a href="#header" class="nav-close" aria-label="메뉴 닫기"></a>
+                <ul class="nav-list">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li class="dropdown">
+                        <!-- 모바일: 글자(label)를 누를 때마다 체크가 켜지고 꺼지며 하위 메뉴가 열리고 닫힘 -->
+                        <input type="checkbox" id="dropdown-toggle" class="dropdown-toggle">
+                        <label for="dropdown-toggle">Dropdown</label>
+                        <ul>
+                            <li><a href="#">Dropdown 1</a></li>
+                            <li class="dropdown">
+                                <input type="checkbox" id="deep-dropdown-toggle" class="dropdown-toggle">
+                                <label for="deep-dropdown-toggle">Deep Dropdown</label>
+                                <ul>
+                                    <li><a href="#">Deep Dropdown 1</a></li>
+                                    <li><a href="#">Deep Dropdown 2</a></li>
+                                    <li><a href="#">Deep Dropdown 3</a></li>
+                                    <li><a href="#">Deep Dropdown 4</a></li>
+                                    <li><a href="#">Deep Dropdown 5</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#">Dropdown 2</a></li>
+                            <li><a href="#">Dropdown 3</a></li>
+                            <li><a href="#">Dropdown 4</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a href="#about" class="btn btn-getstarted">Get Started</a>
+            <a href="#navmenu" class="nav-open" aria-label="메뉴 열기"><span></span></a>
+        </div>
+    </header>
+    <!-- HEADER 끝 -->
+
+    <main id="main">
+
+        <!-- HOME 시작 (part1) -->
+        <section id="home" class="home">
+            <div class="container">
+                <div class="home-content">
+                    <h1>Better Solutions For Your Business</h1>
+                    <p>We are team of talented designers making websites with Bootstrap</p>
+                    <div class="home-buttons">
+                        <a href="#about" class="btn btn-primary">Get Started</a>
+                        <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="btn-video" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                                <path d="M6.271 5.055a.5.5 0 0 1 .52.038l3.5 2.5a.5.5 0 0 1 0 .814l-3.5 2.5A.5.5 0 0 1 6 10.5v-5a.5.5 0 0 1 .271-.445"/>
+                            </svg>
+                            <span>Watch Video</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="home-img">
+                    <img src="image/part1/hero/hero-img.png" alt="노트북과 서버 주위에서 일하는 사람들 일러스트" width="780" height="646">
+                </div>
+            </div>
+        </section>
+        <!-- HOME 끝 -->
+
+        <!-- CLIENTS 시작 (part1) -->
+        <section id="clients" class="clients section-bg">
+            <div class="container">
+                <!-- 창(slider) 안에서 로고 줄(track)이 옆으로 흐름 -->
+                <div class="clients-slider">
+                    <div class="clients-track">
+                        <img src="image/part1/clients/client-alitalia.webp" alt="Alitalia" width="400" height="150">
+                        <img src="image/part1/clients/client-hsbc.webp" alt="HSBC" width="400" height="150">
+                        <img src="image/part1/clients/client-lexmark.webp" alt="Lexmark" width="400" height="150">
+                        <img src="image/part1/clients/client-signify-health.webp" alt="Signify Health" width="400" height="150">
+                        <img src="image/part1/clients/client-tomtom.webp" alt="TomTom" width="400" height="150">
+                        <img src="image/part1/clients/client-viatris.webp" alt="Viatris" width="400" height="150">
+                        <img src="image/part1/clients/client-walmart.webp" alt="Walmart" width="400" height="150">
+                        <img src="image/part1/clients/client-zoetis.webp" alt="Zoetis" width="400" height="150">
+                        <!-- 끊김 없이 반복되도록 같은 로고를 한 번 더 배치 -->
+                        <img src="image/part1/clients/client-alitalia.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-hsbc.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-lexmark.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-signify-health.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-tomtom.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-viatris.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-walmart.webp" alt="" width="400" height="150">
+                        <img src="image/part1/clients/client-zoetis.webp" alt="" width="400" height="150">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CLIENTS 끝 -->
+
+        <!-- ABOUT 시작 (part1) -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Us</h2>
+                </div>
+
+                <div class="about-content">
+                    <div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <ul>
+                            <li>
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+                                    <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+                                </svg>
+                                <span>Ullamco laboris nisi ut aliquip ex ea commodo consequat.</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+                                    <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+                                </svg>
+                                <span>Duis aute irure dolor in reprehenderit in voluptate velit.</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+                                    <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+                                </svg>
+                                <span>Ullamco laboris nisi ut aliquip ex ea commodo</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p>Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                        <a href="#" class="btn btn-outline">Read More <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ABOUT 끝 -->
+
+        <!-- WHY US 시작 (part1) -->
+        <section id="why-us" class="why-us section-bg">
+            <div class="why-us-inner">
+                <div class="why-us-content">
+                    <h2>Eum ipsam laborum deleniti <strong>velit pariatur architecto aut nihil</strong></h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit</p>
+
+                    <!-- details: 누르면 열리고 닫히는 HTML 태그 (JS 없이 동작) -->
+                    <div class="why-list">
+                        <details class="why-item" open>
+                            <summary>
+                                <h3><span class="why-num">01</span> Non consectetur a erat nam at lectus urna duis?</h3>
+                                <span class="why-toggle"></span>
+                            </summary>
+                            <p>Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.</p>
+                        </details>
+
+                        <details class="why-item">
+                            <summary>
+                                <h3><span class="why-num">02</span> Feugiat scelerisque varius morbi enim nunc faucibus a pellentesque?</h3>
+                                <span class="why-toggle"></span>
+                            </summary>
+                            <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>
+                        </details>
+
+                        <details class="why-item">
+                            <summary>
+                                <h3><span class="why-num">03</span> Dolor sit amet consectetur adipiscing elit pellentesque?</h3>
+                                <span class="why-toggle"></span>
+                            </summary>
+                            <p>Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis</p>
+                        </details>
+                    </div>
+                </div>
+                <div class="why-us-img">
+                    <img src="image/part1/why-us/why-us.png" alt="모니터와 건물, 사람들이 연결된 일러스트" width="1200" height="900">
+                </div>
+            </div>
+        </section>
+        <!-- WHY US 끝 -->
+
+        <!-- SKILLS 시작 (part1) -->
+        <section id="skills" class="skills">
+            <div class="container">
+                <div class="skills-img">
+                    <img src="image/part1/skills/skills.webp" alt="" width="800" height="533">
+                </div>
+                <div class="skills-content">
+                    <h2>Voluptatem dignissimos provident quasi corporis voluptates</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    <ul class="skills-list">
+                        <li>
+                            <div class="skill-name"><span>HTML</span><span>100%</span></div>
+                            <div class="skill-bar"><span style="width: 100%"></span></div>
+                        </li>
+                        <li>
+                            <div class="skill-name"><span>CSS</span><span>90%</span></div>
+                            <div class="skill-bar"><span style="width: 90%"></span></div>
+                        </li>
+                        <li>
+                            <div class="skill-name"><span>JavaScript</span><span>75%</span></div>
+                            <div class="skill-bar"><span style="width: 75%"></span></div>
+                        </li>
+                        <li>
+                            <div class="skill-name"><span>Photoshop</span><span>55%</span></div>
+                            <div class="skill-bar"><span style="width: 55%"></span></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- SKILLS 끝 -->
+
+        <!-- SERVICES 시작 (part2) -->
+        <section id="services" class="services">
+            <div class="container section-title">
+                <h2>Services</h2>
+                <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+            </div>
+            <div class="container">
+                <div class="services-list">
+                    <div class="services-item">
+                        <div class="services-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M6 2a.5.5 0 0 1 .47.33L10 12.036l1.53-4.208A.5.5 0 0 1 12 7.5h3.5a.5.5 0 0 1 0 1h-3.15l-1.88 5.17a.5.5 0 0 1-.94 0L6 3.964 4.47 8.171A.5.5 0 0 1 4 8.5H.5a.5.5 0 0 1 0-1h3.15l1.88-5.17A.5.5 0 0 1 6 2"/></svg>
+                        </div>
+                        <h4><a href="#">Lorem Ipsum</a></h4>
+                        <p>Voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi</p>
+                    </div>
+                    <div class="services-item">
+                        <div class="services-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M2 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2M0 2a2 2 0 0 1 3.937-.5h8.126A2 2 0 1 1 14.5 3.937v8.126a2 2 0 1 1-2.437 2.437H3.937A2 2 0 1 1 1.5 12.063V3.937A2 2 0 0 1 0 2m2.5 1.937v8.126c.703.18 1.256.734 1.437 1.437h8.126a2 2 0 0 1 1.437-1.437V3.937A2 2 0 0 1 12.063 2.5H3.937A2 2 0 0 1 2.5 3.937M14 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2M2 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2m12 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></svg>
+                        </div>
+                        <h4><a href="#">Sed ut perspici</a></h4>
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore</p>
+                    </div>
+                    <div class="services-item">
+                        <div class="services-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"/><path d="M11 7.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-2 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/></svg>
+                        </div>
+                        <h4><a href="#">Magni Dolores</a></h4>
+                        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
+                    </div>
+                    <div class="services-item">
+                        <div class="services-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M3.05 3.05a7 7 0 0 0 0 9.9.5.5 0 0 1-.707.707 8 8 0 0 1 0-11.314.5.5 0 0 1 .707.707m2.122 2.122a4 4 0 0 0 0 5.656.5.5 0 1 1-.708.708 5 5 0 0 1 0-7.072.5.5 0 0 1 .708.708m5.656-.708a.5.5 0 0 1 .708 0 5 5 0 0 1 0 7.072.5.5 0 1 1-.708-.708 4 4 0 0 0 0-5.656.5.5 0 0 1 0-.708m2.122-2.12a.5.5 0 0 1 .707 0 8 8 0 0 1 0 11.313.5.5 0 0 1-.707-.707 7 7 0 0 0 0-9.9.5.5 0 0 1 0-.707zM10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg>
+                        </div>
+                        <h4><a href="#">Nemo Enim</a></h4>
+                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES 끝 -->
+
+        <!-- WORK PROCESS 시작 (part2) -->
+        <section id="work-process" class="work-process">
+            <div class="container section-title">
+                <h2>Work Process</h2>
+                <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+            </div>
+            <div class="container">
+                <div class="work-process-list">
+                    <div class="work-process-item">
+                        <div class="work-process-image">
+                            <img src="image/part2/work-process/steps-1.webp" alt="Step 1">
+                        </div>
+                        <div class="work-process-content">
+                            <div class="work-process-number">01</div>
+                            <h3>Research &amp; Analysis</h3>
+                            <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione.</p>
+                            <ul class="work-process-features">
+                                <li>Market Research</li>
+                                <li>Data Analysis</li>
+                                <li>User Feedback</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="work-process-item">
+                        <div class="work-process-image">
+                            <img src="image/part2/work-process/steps-2.webp" alt="Step 2">
+                        </div>
+                        <div class="work-process-content">
+                            <div class="work-process-number">02</div>
+                            <h3>Design &amp; Planning</h3>
+                            <p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.</p>
+                            <ul class="work-process-features">
+                                <li>Wireframing</li>
+                                <li>UI/UX Design</li>
+                                <li>Prototyping</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="work-process-item">
+                        <div class="work-process-image">
+                            <img src="image/part2/work-process/steps-3.webp" alt="Step 3">
+                        </div>
+                        <div class="work-process-content">
+                            <div class="work-process-number">03</div>
+                            <h3>Development &amp; Launch</h3>
+                            <p>Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil.</p>
+                            <ul class="work-process-features">
+                                <li>Development</li>
+                                <li>Testing</li>
+                                <li>Deployment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK PROCESS 끝 -->
+
+        <!-- CALL TO ACTION 시작 (part2) -->
+
+        <section id="call-to-action" class="call-to-action">
+            <img src="image/part2/call-to-action/bg-8.webp" alt="" class="call-to-action-bg">
+            <div class="container">
+                <div class="call-to-action-inner">
+                    <div class="call-to-action-text">
+                        <h3>Call To Action</h3>
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    </div>
+                    <div class="call-to-action-btn-box">
+                        <a href="#" class="call-to-action-btn">Call To Action</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION 끝 -->
+
+        <!-- PORTFOLIO 시작 (part2) -->
+         
+        <section id="portfolio" class="portfolio">
+            <div class="container section-title">
+                <h2>Portfolio</h2>
+                <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+            </div>
+            <div class="container">
+                <!-- 필터용 숨은 라디오 버튼 (JS 대신 사용) -->
+                <input type="radio" name="portfolio-filter" id="portfolio-all" class="portfolio-radio" checked>
+                <input type="radio" name="portfolio-filter" id="portfolio-app" class="portfolio-radio">
+                <input type="radio" name="portfolio-filter" id="portfolio-card" class="portfolio-radio">
+                <input type="radio" name="portfolio-filter" id="portfolio-web" class="portfolio-radio">
+
+                <ul class="portfolio-filters">
+                    <li><label for="portfolio-all">All</label></li>
+                    <li><label for="portfolio-app">App</label></li>
+                    <li><label for="portfolio-card">Card</label></li>
+                    <li><label for="portfolio-web">Web</label></li>
+                </ul>
+
+                <div class="portfolio-list">
+                    <div class="portfolio-item portfolio-app">
+                        <img src="image/part2/portfolio/portfolio-portrait-1.webp" alt="App 1">
+                        <div class="portfolio-info">
+                            <h4>App 1</h4>
+                            <p>Lorem ipsum, dolor sit</p>
+                            <a href="image/part2/portfolio/portfolio-portrait-1.webp" class="portfolio-preview" title="App 1"></a>
+                            <a href="#" class="portfolio-details" title="More Details"></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item portfolio-card">
+                        <img src="image/part2/portfolio/portfolio-1.webp" alt="Product 1">
+                        <div class="portfolio-info">
+                            <h4>Product 1</h4>
+                            <p>Lorem ipsum, dolor sit</p>
+                            <a href="image/part2/portfolio/portfolio-1.webp" class="portfolio-preview" title="Product 1"></a>
+                            <a href="#" class="portfolio-details" title="More Details"></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item portfolio-web">
+                        <img src="image/part2/portfolio/portfolio-3.webp" alt="Branding 1">
+                        <div class="portfolio-info">
+                            <h4>Branding 1</h4>
+                            <p>Lorem ipsum, dolor sit</p>
+                            <a href="image/part2/portfolio/portfolio-3.webp" class="portfolio-preview" title="Branding 1"></a>
+                            <a href="#" class="portfolio-details" title="More Details"></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item portfolio-app">
+                        <img src="image/part2/portfolio/portfolio-4.webp" alt="App 2">
+                        <div class="portfolio-info">
+                            <h4>App 2</h4>
+                            <p>Lorem ipsum, dolor sit</p>
+                            <a href="image/part2/portfolio/portfolio-4.webp" class="portfolio-preview" title="App 2"></a>
+                            <a href="#" class="portfolio-details" title="More Details"></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item portfolio-card">
+                        <img src="image/part2/portfolio/portfolio-portrait-2.webp" alt="Product 2">
+                        <div class="portfolio-info">
+                            <h4>Product 2</h4>
+                            <p>Lorem ipsum, dolor sit</p>
+                            <a href="image/part2/portfolio/portfolio-portrait-2.webp" class="portfolio-preview" title="Product 2"></a>
+                            <a href="#" class="portfolio-details" title="More Details"></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item portfolio-web">
+                        <img src="image/part2/portfolio/portfolio-portrait-3.webp" alt="Branding 2">
+                        <div class="portfolio-info">
+                            <h4>Branding 2</h4>
+                            <p>Lorem ipsum, dolor sit</p>
+                            <a href="image/part2/portfolio/portfolio-portrait-3.webp" class="portfolio-preview" title="Branding 2"></a>
+                            <a href="#" class="portfolio-details" title="More Details"></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item portfolio-app">
+                        <img src="image/part2/portfolio/portfolio-7.webp" alt="App 3">
+                        <div class="portfolio-info">
+                            <h4>App 3</h4>
+                            <p>Lorem ipsum, dolor sit</p>
+                            <a href="image/part2/portfolio/portfolio-7.webp" class="portfolio-preview" title="App 3"></a>
+                            <a href="#" class="portfolio-details" title="More Details"></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item portfolio-card">
+                        <img src="image/part2/portfolio/portfolio-8.webp" alt="Product 3">
+                        <div class="portfolio-info">
+                            <h4>Product 3</h4>
+                            <p>Lorem ipsum, dolor sit</p>
+                            <a href="image/part2/portfolio/portfolio-8.webp" class="portfolio-preview" title="Product 3"></a>
+                            <a href="#" class="portfolio-details" title="More Details"></a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item portfolio-web">
+                        <img src="image/part2/portfolio/portfolio-9.webp" alt="Branding 3">
+                        <div class="portfolio-info">
+                            <h4>Branding 3</h4>
+                            <p>Lorem ipsum, dolor sit</p>
+                            <a href="image/part2/portfolio/portfolio-9.webp" class="portfolio-preview" title="Branding 3"></a>
+                            <a href="#" class="portfolio-details" title="More Details"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO 끝 -->
+
+        <!-- TEAM 시작 (신승하) -->
+        <section id="team" class="team">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Team</h2>
+                    <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+                </div>
+
+                <div class="team-list">
+                    <div class="team-member">
+                        <div class="pic"><img src="image/part3/team/person-m-7.webp" alt="Walter White"></div>
+                        <div class="member-info">
+                            <h4>Walter White</h4>
+                            <span>Chief Executive Officer</span>
+                            <p>Explicabo voluptatem mollitia et repellat qui dolorum quasi</p>
+                            <div class="social">
+                                <a href="#"><span class="icon icon-twitter-x"></span></a>
+                                <a href="#"><span class="icon icon-facebook"></span></a>
+                                <a href="#"><span class="icon icon-instagram"></span></a>
+                                <a href="#"><span class="icon icon-linkedin"></span></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="pic"><img src="image/part3/team/person-f-8.webp" alt="Sarah Jhonson"></div>
+                        <div class="member-info">
+                            <h4>Sarah Jhonson</h4>
+                            <span>Product Manager</span>
+                            <p>Aut maiores voluptates amet et quis praesentium qui senda para</p>
+                            <div class="social">
+                                <a href="#"><span class="icon icon-twitter-x"></span></a>
+                                <a href="#"><span class="icon icon-facebook"></span></a>
+                                <a href="#"><span class="icon icon-instagram"></span></a>
+                                <a href="#"><span class="icon icon-linkedin"></span></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="pic"><img src="image/part3/team/person-m-6.webp" alt="William Anderson"></div>
+                        <div class="member-info">
+                            <h4>William Anderson</h4>
+                            <span>CTO</span>
+                            <p>Quisquam facilis cum velit laborum corrupti fuga rerum quia</p>
+                            <div class="social">
+                                <a href="#"><span class="icon icon-twitter-x"></span></a>
+                                <a href="#"><span class="icon icon-facebook"></span></a>
+                                <a href="#"><span class="icon icon-instagram"></span></a>
+                                <a href="#"><span class="icon icon-linkedin"></span></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="pic"><img src="image/part3/team/person-f-4.webp" alt="Amanda Jepson"></div>
+                        <div class="member-info">
+                            <h4>Amanda Jepson</h4>
+                            <span>Accountant</span>
+                            <p>Dolorum tempora officiis odit laborum officiis et et accusamus</p>
+                            <div class="social">
+                                <a href="#"><span class="icon icon-twitter-x"></span></a>
+                                <a href="#"><span class="icon icon-facebook"></span></a>
+                                <a href="#"><span class="icon icon-instagram"></span></a>
+                                <a href="#"><span class="icon icon-linkedin"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- TEAM 끝 -->
+
+        <!-- PRICING 시작 (신승하) -->
+        <section id="pricing" class="pricing section-bg">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Pricing</h2>
+                    <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+                </div>
+
+                <div class="pricing-list">
+                    <div class="pricing-item">
+                        <h3>Free Plan</h3>
+                        <h4><sup>$</sup>0<span> / month</span></h4>
+                        <ul>
+                            <li><span>Quam adipiscing vitae proin</span></li>
+                            <li><span>Nec feugiat nisl pretium</span></li>
+                            <li><span>Nulla at volutpat diam uteera</span></li>
+                            <li class="na"><span>Pharetra massa massa ultricies</span></li>
+                            <li class="na"><span>Massa ultricies mi quis hendrerit</span></li>
+                        </ul>
+                        <a href="#" class="buy-btn">Buy Now</a>
+                    </div>
+
+                    <div class="pricing-item featured">
+                        <h3>Business Plan</h3>
+                        <h4><sup>$</sup>29<span> / month</span></h4>
+                        <ul>
+                            <li><span>Quam adipiscing vitae proin</span></li>
+                            <li><span>Nec feugiat nisl pretium</span></li>
+                            <li><span>Nulla at volutpat diam uteera</span></li>
+                            <li><span>Pharetra massa massa ultricies</span></li>
+                            <li><span>Massa ultricies mi quis hendrerit</span></li>
+                        </ul>
+                        <a href="#" class="buy-btn">Buy Now</a>
+                    </div>
+
+                    <div class="pricing-item">
+                        <h3>Developer Plan</h3>
+                        <h4><sup>$</sup>49<span> / month</span></h4>
+                        <ul>
+                            <li><span>Quam adipiscing vitae proin</span></li>
+                            <li><span>Nec feugiat nisl pretium</span></li>
+                            <li><span>Nulla at volutpat diam uteera</span></li>
+                            <li><span>Pharetra massa massa ultricies</span></li>
+                            <li><span>Massa ultricies mi quis hendrerit</span></li>
+                        </ul>
+                        <a href="#" class="buy-btn">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- PRICING 끝 -->
+
+        <!-- TESTIMONIALS 시작 (신승하) -->
+        <section id="testimonials" class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Testimonials</h2>
+                    <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+                </div>
+
+                <!-- 창(slider) 안에서 카드 줄(track)이 옆으로 움직임 -->
+                <div class="testimonials-slider">
+                    <div class="testimonials-track">
+                        <div class="testimonial-item">
+                            <img src="image/part3/testimonials/person-m-9.webp" class="testimonial-img" alt="Saul Goodman">
+                            <h3>Saul Goodman</h3>
+                            <h4>Ceo &amp; Founder</h4>
+                            <div class="stars">
+                                ★★★★★
+                            </div>
+                            <p>
+                                <span class="quote-icon-left">&ldquo;</span>
+                                <span>Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.</span>
+                                <span class="quote-icon-right">&rdquo;</span>
+                            </p>
+                        </div>
+
+                        <div class="testimonial-item">
+                            <img src="image/part3/testimonials/person-f-5.webp" class="testimonial-img" alt="Sara Wilsson">
+                            <h3>Sara Wilsson</h3>
+                            <h4>Designer</h4>
+                            <div class="stars">
+                                ★★★★★
+                            </div>
+                            <p>
+                                <span class="quote-icon-left">&ldquo;</span>
+                                <span>Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.</span>
+                                <span class="quote-icon-right">&rdquo;</span>
+                            </p>
+                        </div>
+
+                        <div class="testimonial-item">
+                            <img src="image/part3/testimonials/person-f-12.webp" class="testimonial-img" alt="Jena Karlis">
+                            <h3>Jena Karlis</h3>
+                            <h4>Store Owner</h4>
+                            <div class="stars">
+                                ★★★★★
+                            </div>
+                            <p>
+                                <span class="quote-icon-left">&ldquo;</span>
+                                <span>Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.</span>
+                                <span class="quote-icon-right">&rdquo;</span>
+                            </p>
+                        </div>
+
+                        <div class="testimonial-item">
+                            <img src="image/part3/testimonials/person-m-12.webp" class="testimonial-img" alt="Matt Brandon">
+                            <h3>Matt Brandon</h3>
+                            <h4>Freelancer</h4>
+                            <div class="stars">
+                                ★★★★★
+                            </div>
+                            <p>
+                                <span class="quote-icon-left">&ldquo;</span>
+                                <span>Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.</span>
+                                <span class="quote-icon-right">&rdquo;</span>
+                            </p>
+                        </div>
+
+                        <div class="testimonial-item">
+                            <img src="image/part3/testimonials/person-m-13.webp" class="testimonial-img" alt="John Larson">
+                            <h3>John Larson</h3>
+                            <h4>Entrepreneur</h4>
+                            <div class="stars">
+                                ★★★★★
+                            </div>
+                            <p>
+                                <span class="quote-icon-left">&ldquo;</span>
+                                <span>Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.</span>
+                                <span class="quote-icon-right">&rdquo;</span>
+                            </p>
+                        </div>
+                        <!-- 첫 번째 카드 복제: 마지막에서 첫 카드로 자연스럽게 이어지게 -->
+                        <div class="testimonial-item" aria-hidden="true">
+                            <img src="image/part3/testimonials/person-m-9.webp" class="testimonial-img" alt="Saul Goodman">
+                            <h3>Saul Goodman</h3>
+                            <h4>Ceo &amp; Founder</h4>
+                            <div class="stars">
+                                ★★★★★
+                            </div>
+                            <p>
+                                <span class="quote-icon-left">&ldquo;</span>
+                                <span>Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.</span>
+                                <span class="quote-icon-right">&rdquo;</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 아래 점 5개 (클릭 기능 없이 현재 카드만 표시) -->
+                <div class="testimonials-dots">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </section>
+        <!-- TESTIMONIALS 끝 -->
+
+        <!-- FAQ 시작 (신승하) -->
+        <section id="faq" class="faq section-bg">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
+                </div>
+
+                <!-- details: 누르면 열리고 닫히는 HTML 태그 (JS 없이 동작) -->
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>
+                            <span class="faq-icon">?</span>
+                            <h3>Non consectetur a erat nam at lectus urna duis?</h3>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <p>Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span class="faq-icon">?</span>
+                            <h3>Feugiat scelerisque varius morbi enim nunc faucibus a pellentesque?</h3>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span class="faq-icon">?</span>
+                            <h3>Dolor sit amet consectetur adipiscing elit pellentesque?</h3>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <p>Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span class="faq-icon">?</span>
+                            <h3>Ac odio tempor orci dapibus. Aliquam eleifend mi in nulla?</h3>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span class="faq-icon">?</span>
+                            <h3>Tempus quam pellentesque nec nam aliquam sem et tortor consequat?</h3>
+                            <span class="faq-toggle"></span>
+                        </summary>
+                        <p>Molestie a iaculis at erat pellentesque adipiscing commodo. Dignissim suspendisse in est ante in. Nunc vel risus commodo viverra maecenas accumsan. Sit amet nisl suscipit adipiscing bibendum est. Purus gravida quis blandit turpis cursus in</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- FAQ 끝 -->
+
+
+        <!-- NEWSLETTER 시작 (part4) -->
+        <section id="newsletter" class="newsletter">
+            <div class="container">
+                <div class="newsletter-box">
+                    <div class="newsletter-content">
+                        <h2>Subscribe to our newsletter</h2>
+                        <p>Proin eget tortor risus. Mauris blandit aliquet elit, 
+                            eget tincidunt nibh pulvinar a. Curabitur aliquet quam id dui posuere blandit.
+                        </p>
+                        <form class="newsletter-form">
+                            <input type="email" name="email" placeholder="Email address...">
+                            <button type="submit">Subscribe</button>
+                        </form>
+                    </div>
+                    <div class="newsletter-img">
+                        <img src="image/part4/subscribe/cta-1.webp" alt="">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- NEWSLETTER 끝 -->
+
+        <!-- RECENT POSTS 시작 (part4) -->
+        <section id="recent-posts" class="recent-posts section-bg">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Recent Blog Posts</h2>
+                    <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+                </div>
+                <div class="recent-posts-list">
+                    <article class="post-card">
+                        <div class="post-img">
+                            <img src="image/part4/blog/blog-post-1.webp" alt="">
+                            <span class="post-date">December 12</span>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Eum ad dolor et. Autem aut fugiat debitis</h3>
+                            <div class="post-meta">
+                                <div class="post-author">
+                                    <img src="image/part4/blog/person.svg" alt="">
+                                    <span>Julia Parker</span>
+                                </div>
+                                <span>/</span>
+                                <div class="post-category">
+                                    <img src="image/part4/blog/folder2.svg" alt="">
+                                    <span>Politics</span>
+                                </div>
+                            </div>
+                            <div class="post-readmore">
+                                <span>Read More</span>
+                                <img src="image/part4/blog/arrow-right.svg" alt="">
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="post-card">
+                        <div class="post-img">
+                            <img src="image/part4/blog/blog-post-2.webp" alt="">
+                            <span class="post-date">July 17</span>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Et repellendus molestiae qui est sed omnis</h3>
+                            <div class="post-meta">
+                                <div class="post-author">
+                                    <img src="image/part4/blog/person.svg" alt="">
+                                    <span>Mario Douglas</span>
+                                </div>
+                                <span>/</span>
+                                <div class="post-category">
+                                    <img src="image/part4/blog/folder2.svg" alt="">
+                                    <span>Sports</span>
+                                </div>
+                            </div>
+                            <div class="post-readmore">
+                                <span>Read More</span>
+                                <img src="image/part4/blog/arrow-right.svg" alt="">
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="post-card">
+                        <div class="post-img">
+                            <img src="image/part4/blog/blog-post-3.webp" alt="">
+                            <span class="post-date">September 05</span>
+                        </div>
+                        <div class="post-content">
+                            <h3 class="post-title">Quia assumenda est et veritati tirana ploder</h3>
+                            <div class="post-meta">
+                                <div class="post-author">
+                                    <img src="image/part4/blog/person.svg" alt="">
+                                    <span>Lisa Hunter</span>
+                                </div>
+                                <span>/</span>
+                                <div class="post-category">
+                                    <img src="image/part4/blog/folder2.svg" alt="">
+                                    <span>Economics</span>
+                                </div>
+                            </div>
+                            <div class="post-readmore">
+                                <span>Read More</span>
+                                <img src="image/part4/blog/arrow-right.svg" alt="">
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- RECENT POSTS 끝 -->
+
+        <!-- CONTACT 시작 (part4) -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact</h2>
+                    <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+                </div>
+
+                <div class="contact-content">
+                    <!-- 왼쪽 연락처 및 지도 영역 -->
+                    <div class="contact-left">
+                        <div class="contact-info">
+                            <div class="contact-info-item">
+                                <img src="image/part4/contact/geo-alt.svg" alt="">
+                                <div class="contact-info-text">
+                                    <h3>Address</h3>
+                                    <p>A108 Adam Street, New York, NY 535022</p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <img src="image/part4/contact/telephone.svg" alt="">
+                                <div class="contact-info-text">
+                                    <h3>Call Us</h3>
+                                    <p>+1 5589 55488 55</p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <img src="image/part4/contact/envelope.svg" alt="">
+                                <div class="contact-info-text">
+                                    <h3>Email Us</h3>
+                                    <p>info@example.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 지도 -->
+                        <div class="contact-map">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d48389.78314118045!2d-74.006138!3d40.710059!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a22a3bda30d%3A0xb89d1fe6bc499443!2sDowntown%20Conference%20Center!5e0!3m2!1sen!2sus!4v1676961268712!5m2!1sen!2sus"
+                                title="Downtown Conference Center 위치"
+                                loading="lazy"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- 오른쪽 문의 입력 영역 -->
+                    <form class="contact-right">
+                        <div class="contact-row">
+                            <div class="contact-field contact-name">
+                                <label for="contact-name">Your Name</label>
+                                <input type="text" id="contact-name" name="name">
+                            </div>
+
+                            <div class="contact-field contact-email">
+                                <label for="contact-email">Your Email</label>
+                                <input type="email" id="contact-email" name="email">
+                            </div>
+                        </div>
+
+                        <div class="contact-field contact-subject">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" name="subject">
+                        </div>
+
+                        <div class="contact-field contact-message">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" rows="10"></textarea>
+                        </div>
+
+                        <button type="submit" class="contact-send-message">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- CONTACT 끝 -->
+
+    </main>
+
+    <!-- FOOTER 시작 (part4) -->
+    <footer id="footer" class="footer">
+        <div class="footer-newsletter">
+            <div class="container">
+                <h2>Join Our Newsletter</h2>
+                <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+
+                <form class="footer-form">
+                    <input type="email" aria-label="Email address">
+                    <button type="button">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="footer-content">
+                <!-- 회사 정보 -->
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">ARSHA</a>
+                    <address>
+                        <p>A108 Adam Street</p>
+                        <p>New York, NY 535022</p>
+                        <p class="footer-phone"><strong>Phone:</strong> +1 5589 55488 55</p>
+                        <p><strong>Email:</strong> info@example.com</p>
+                    </address>
+                </div>
+
+                <!-- 주요 링크 -->
+                <nav class="footer-links" aria-label="Useful Links">
+                    <h3>Useful Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Terms of service</a></li>
+                    </ul>
+                </nav>
+
+                <!-- 서비스 목록 -->
+                <div class="footer-links">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="#">Web Design</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Product Management</a></li>
+                        <li><a href="#">Marketing</a></li>
+                    </ul>
+                </div>
+
+                <!-- SNS 영역 -->
+                <div class="footer-follow">
+                    <h3>Follow Us</h3>
+                    <p>
+                        Cras fermentum odio eu feugiat lide par naso
+                        tierra videa magna derita valies
+                    </p>
+
+                    <div class="footer-social">
+                        <a href="">
+                            <img src="image/part4/footer/twitter-x.svg" alt="X">
+                        </a>
+                        <a href="">
+                            <img src="image/part4/footer/facebook.svg" alt="Facebook">
+                        </a>
+                        <a href="">
+                            <img src="image/part4/footer/instagram.svg" alt="Instagram">
+                        </a>
+                        <a href="">
+                            <img src="image/part4/footer/linkedin.svg" alt="LinkedIn">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 저작권 및 제작자 정보 -->
+            <div class="footer-copyright">
+                <p>&copy; Copyright <strong>Arsha</strong> All Rights Reserved</p>
+                <p>Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></p>
+            </div>
+        </div>
+    </footer>
+    <!-- FOOTER 끝 -->
+
+    <!-- 최상단 이동 버튼 (part4) -->
+    <a href="#" class="scroll-top">
+        <img src="image/part4/footer/arrow-up-short.svg" alt="Back to top">
+    </a>
+
+</body>
+</html>

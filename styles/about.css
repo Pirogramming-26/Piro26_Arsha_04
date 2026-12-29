@@ -1,0 +1,76 @@
+/* about */
+
+/* 글을 2열로 배치 */
+.about .about-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.about ul {
+    margin-top: 16px;
+}
+
+.about li {
+    display: flex;
+    align-items: flex-start;
+    padding-bottom: 10px;
+}
+
+.about li svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 2px 10px 0 0;
+    color: var(--color-primary);
+}
+
+.about .btn-outline {
+    margin-top: 16px;
+    padding: 8px 28px;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+/* ----- 스크롤 등장 효과: 아래에서 올라오며 선명해짐 ----- */
+@media (prefers-reduced-motion: no-preference) {
+    /* 아래 기능이 없는 브라우저: 스크롤한 만큼 등장 */
+    @supports (animation-timeline: view()) {
+        .about .section-title,
+        .about .about-content > div {
+            animation: about-rise ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 200px;
+        }
+    }
+
+    /* 15% 들어오면 한 번만 재생. 스크롤을 멈춰도 끝까지 진행 */
+    @supports (animation-trigger: --rise play-once) and (timeline-trigger: --rise view() entry 15% exit 100%) and (trigger-scope: --rise) {
+        .about .section-title,
+        .about .about-content > div {
+            animation: about-rise 1s cubic-bezier(0.25, 0.65, 0.3, 1) 0.1s both;
+            trigger-scope: --about-rise;
+            timeline-trigger: --about-rise view() entry 15% exit 100%;
+            animation-trigger: --about-rise play-once;
+        }
+
+        /* 2열일 때 오른쪽은 0.1초 늦게 */
+        @media (min-width: 992px) {
+            .about .about-content > div:last-child {
+                animation-delay: 0.2s;
+            }
+        }
+    }
+}
+
+@keyframes about-rise {
+    from { opacity: 0; transform: translateY(80px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 991px) {
+    .about .about-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

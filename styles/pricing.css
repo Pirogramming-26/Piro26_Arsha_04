@@ -1,0 +1,146 @@
+/* pricing */
+
+/* 가격 카드 3개를 3열로 배치 */
+.pricing .pricing-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.pricing .pricing-item {
+    height: 100%;
+    padding: 60px 40px;
+    background-color: var(--color-bg);
+    border-top: 4px solid var(--color-bg-light);   /* 평소엔 배경색과 같아서 안 보임 */
+    border-radius: 5px;
+    box-shadow: 0 3px 20px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* 가운데 카드만 위쪽 파란 선 */
+.pricing .featured {
+    border-top-color: var(--color-primary);
+}
+
+.pricing h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* 가격: $0 / month */
+.pricing h4 {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--color-primary);
+}
+
+.pricing h4 sup {
+    font-size: 28px;
+    vertical-align: super;
+}
+
+.pricing h4 span {
+    font-size: 18px;
+    color: rgba(68, 68, 68, 0.5);
+}
+
+/* 항목 목록 */
+.pricing ul {
+    padding: 20px 0;
+    line-height: 20px;
+    color: rgba(68, 68, 68, 0.7);
+}
+
+.pricing ul li {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+}
+
+/* 항목 앞 체크 표시: 글자 ✓ 를 ::before로 붙임 */
+.pricing ul li::before {
+    content: "✓";
+    width: 24px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #059652;                 /* 초록 체크 */
+}
+
+.pricing ul .na::before {
+    content: "✕";
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* 포함 안 되는 항목: 흐리게 + 가운데 줄 */
+.pricing ul .na,
+.pricing ul .na::before {
+    color: rgba(68, 68, 68, 0.4);
+}
+
+.pricing ul .na span {
+    text-decoration: line-through;
+}
+
+/* Buy Now 버튼 */
+.pricing .buy-btn {
+    display: inline-block;
+    padding: 8px 35px 10px;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.pricing .buy-btn:hover,
+.pricing .featured .buy-btn {
+    color: #ffffff;
+    background-color: var(--color-primary);
+}
+
+/* ----- 스크롤 등장 효과 -----
+   animation-timeline: view() = 시간 대신 '요소가 화면에 들어오는 정도'에 맞춰 애니메이션 진행
+   (JS 없이 CSS만으로 스크롤 등장 효과. 지원하지 않는 브라우저에서는 효과 없이 그냥 보임)
+   transform 대신 translate/scale 속성을 써서 hover 효과(transform)와 겹치지 않게 함 */
+@supports (animation-timeline: view()) {
+    .pricing .section-title {
+        animation: pricing-fade-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+
+    .pricing .pricing-item {
+        animation: pricing-zoom-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@keyframes pricing-fade-up {
+    from { opacity: 0; translate: 0 100px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes pricing-zoom-in {
+    from { opacity: 0; scale: 0.6; }
+    to   { opacity: 1; scale: 1; }
+}
+
+/* 움직임 줄이기를 켠 사용자에게는 효과 없음 */
+@media (prefers-reduced-motion: reduce) {
+    .pricing .section-title,
+    .pricing .pricing-item {
+        animation: none;
+    }
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 991px) {
+    .pricing .pricing-list {
+        grid-template-columns: 1fr;   /* 세로로 한 줄씩 */
+    }
+}

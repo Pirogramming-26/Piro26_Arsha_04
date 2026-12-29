@@ -1,0 +1,160 @@
+/* why-us */
+
+/* 다른 섹션과 달리 화면 전체 너비 사용. 글 7 : 그림 5 */
+.why-us .why-us-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px;
+    align-items: center;
+    padding: 0 12px;
+}
+
+.why-us .why-us-content {
+    padding: 0 48px;
+}
+
+.why-us h2 {
+    font-size: 34px;
+    font-weight: 400;
+}
+
+.why-us h2 strong {
+    font-weight: 700;
+}
+
+.why-us .why-us-content > p {
+    margin-top: 8px;
+}
+
+.why-us .why-us-img img {
+    width: 100%;
+    height: auto;
+}
+
+/* ----- 질문 목록 ----- */
+.why-us .why-list {
+    margin-top: 24px;
+}
+
+.why-us .why-item {
+    padding: 20px;
+    margin-bottom: 15px;
+    background-color: var(--color-bg);
+    border-radius: 5px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+.why-us .why-item:last-child {
+    margin-bottom: 0;
+}
+
+.why-us .why-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;               /* 기본 ▶ 표시 지우기 */
+    cursor: pointer;
+}
+
+.why-us .why-item summary::-webkit-details-marker {
+    display: none;                  /* Safari의 기본 ▶ 표시 지우기 */
+}
+
+.why-us .why-item h3 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 24px;
+    transition: 0.3s;
+}
+
+.why-us .why-num {
+    margin-right: 5px;
+    color: var(--color-primary);
+}
+
+/* 화살표: 네모의 두 테두리만 남기고 돌려서 > 모양 */
+.why-us .why-toggle {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    margin: 0 5px 0 20px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: 0.3s;
+}
+
+.why-us .why-item p {
+    padding-top: 10px;
+}
+
+.why-us .why-item summary:hover h3,
+.why-us .why-item[open] h3,
+.why-us .why-item summary:hover .why-toggle,
+.why-us .why-item[open] .why-toggle {
+    color: var(--color-primary);
+}
+
+.why-us .why-item[open] .why-toggle {
+    transform: rotate(135deg);      /* > 를 아래 방향(v)으로 */
+}
+
+/* ----- 스크롤 등장 효과: 아래에서 올라오며 선명해짐 ----- */
+@media (prefers-reduced-motion: no-preference) {
+    /* 아래 기능이 없는 브라우저: 스크롤한 만큼 등장 */
+    @supports (animation-timeline: view()) {
+        .why-us .why-us-content,
+        .why-us .why-us-img {
+            animation: why-us-rise ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 200px;
+        }
+    }
+
+    /* 15% 들어오면 한 번만 재생. 스크롤을 멈춰도 끝까지 진행 */
+    @supports (animation-trigger: --rise play-once) and (timeline-trigger: --rise view() entry 15% exit 100%) and (trigger-scope: --rise) {
+        .why-us .why-us-content,
+        .why-us .why-us-img {
+            animation: why-us-rise 1s cubic-bezier(0.25, 0.65, 0.3, 1) 0.1s both;
+            trigger-scope: --why-us-rise;
+            timeline-trigger: --why-us-rise view() entry 15% exit 100%;
+            animation-trigger: --why-us-rise play-once;
+        }
+
+        /* 2열일 때 오른쪽은 0.1초 늦게 */
+        @media (min-width: 992px) {
+            .why-us .why-us-img {
+                animation-delay: 0.2s;
+            }
+        }
+    }
+}
+
+@keyframes why-us-rise {
+    from { opacity: 0; transform: translateY(80px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 1199px) {
+    .why-us .why-us-content {
+        padding: 0;
+    }
+}
+
+@media (max-width: 991px) {
+    .why-us .why-us-inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* 그림을 글 위로 */
+    .why-us .why-us-img {
+        order: -1;
+    }
+}
+
+@media (max-width: 575px) {
+    .why-us h2 {
+        font-size: 28px;
+    }
+}

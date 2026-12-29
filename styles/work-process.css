@@ -1,0 +1,205 @@
+/* ----- WORK PROCESS ----- */
+.work-process-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.work-process-item {
+    background-color: var(--color-bg);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(68, 68, 68, 0.08);
+    transition: all 0.3s ease-in-out;
+}
+
+.work-process-image {
+    height: 280px;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+}
+
+.work-process-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.work-process-content {
+    position: relative;
+    padding: 40px 30px 30px;
+}
+
+/* 파란 동그라미 번호 */
+.work-process-number {
+    position: absolute;
+    left: 30px;
+    top: -30px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    transition: all 0.3s ease-in-out;
+}
+
+.work-process-content h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.work-process-content p {
+    font-size: 15px;
+    color: rgba(68, 68, 68, 0.8);
+    margin-bottom: 25px;
+}
+
+/* 체크 목록 */
+.work-process-features li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: rgba(68, 68, 68, 0.85);
+}
+
+.work-process-features li:last-child {
+    margin-bottom: 0;
+}
+
+.work-process-features li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2347b2e4' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16'/%3E%3Cpath d='m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* 호버 */
+.work-process-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(71, 178, 228, 0.15);
+}
+
+.work-process-item:hover .work-process-image img {
+    transform: scale(1.1);
+}
+
+/* ----- 스크롤 등장 효과 ----- */
+@property --work-process-title-show {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --work-process-list-show {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@keyframes work-process-title-detect {
+    to { --work-process-title-show: 1; }
+}
+
+@keyframes work-process-list-detect {
+    to { --work-process-list-show: 1; }
+}
+
+@keyframes work-process-fade-up {
+    from { opacity: 0; translate: 0 200px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@supports (animation-timeline: view()) {
+    .work-process .section-title {
+        animation: work-process-title-detect step-end both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 250px;
+    }
+
+    .work-process-list {
+        animation: work-process-list-detect step-end both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 250px;
+    }
+
+    .work-process .section-title h2,
+    .work-process .section-title p,
+    .work-process-item {
+        opacity: 0;
+    }
+
+    @container style(--work-process-title-show: 1) {
+        .work-process .section-title h2,
+        .work-process .section-title p {
+            animation: work-process-fade-up 1.5s ease-out both;
+        }
+    }
+
+    @container style(--work-process-list-show: 1) {
+        .work-process-item {
+            animation: work-process-fade-up 1.2s ease-out both;
+        }
+
+        .work-process-item:nth-child(1) { animation-delay: 0.4s; }
+        .work-process-item:nth-child(2) { animation-delay: 0.6s; }
+        .work-process-item:nth-child(3) { animation-delay: 0.8s; }
+    }
+}
+
+/* ----- 반응형 ----- */
+@media (max-width: 1199px) {
+    .work-process-image {
+        height: 240px;
+    }
+
+    .work-process-content {
+        padding: 35px 25px 25px;
+    }
+
+    .work-process-content h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 991px) {
+    .work-process-list {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .work-process-image {
+        height: 220px;
+    }
+
+    .work-process-content {
+        padding: 30px 20px 20px;
+    }
+
+    .work-process-number {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        left: 25px;
+        top: -25px;
+    }
+
+    .work-process-content h3 {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .work-process-content p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+}
